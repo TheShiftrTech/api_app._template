@@ -1,0 +1,22 @@
+node_modules
+dist
+coverage
+openapi.json
+.venv-docs
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Accidental in-source TypeScript emits
+src/**/*.js
+src/**/*.js.map
+src/**/*.d.ts
+.vscode
+
+/.vscode

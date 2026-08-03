@@ -1,0 +1,41 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "nestjs",
+    "shftr",
+    "venv",
+    "weasyprint",
+    "postgres",
+    "postgresql",
+    "typeorm",
+    "timestamptz",
+    "healthcheck",
+    "ioredis",
+    "subscribers",
+    "entrypoint",
+    "husky",
+    "helmet",
+    "picocolors",
+    "swagger",
+    "bullmq",
+    "commitlint",
+    "dependabot",
+    "codeowners",
+    "openapi",
+    "throttler",
+    "softremove",
+    "pipefail",
+    "isready",
+    "autorestart",
+    "metadatas"
+  ],
+
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "coverage/**",
+    "package-lock.json",
+    "openapi.json"
+  ]
+}

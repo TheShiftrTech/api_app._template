@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+
+# Env sync runs on pre-commit only.

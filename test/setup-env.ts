@@ -1,0 +1,16 @@
+process.env.NODE_ENV = 'test';
+process.env.APP_PORT = '3000';
+process.env.APP_API_PREFIX = 'api';
+process.env.SWAGGER_ENABLED = 'false';
+process.env.CORS_ORIGIN = '*';
+process.env.THROTTLE_TTL = '60000';
+process.env.THROTTLE_LIMIT = '1000';
+process.env.DB_HOST = 'localhost';
+process.env.DB_PORT = '5432';
+process.env.DB_USERNAME = 'postgres';
+process.env.DB_PASSWORD = 'postgres';
+process.env.DB_DATABASE = 'template_test';
+process.env.DB_SCHEMA = 'public';
+process.env.DB_MIGRATIONS_RUN = 'false';
+process.env.REDIS_HOST = 'localhost';
+process.env.REDIS_PORT = '6379';

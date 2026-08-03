@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "."
+  },
+  "include": [
+    "database/**/*.ts",
+    "src/constants/enums/**/*.ts"
+  ],
+  "exclude": ["database/seeds/**"]
+}

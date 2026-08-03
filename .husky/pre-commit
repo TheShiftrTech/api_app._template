@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+cd "$(dirname "$0")/.." || exit 1
+
+npm run env:sync-example
+
+git add .env.example

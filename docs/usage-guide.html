@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Template API — Usage Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-primary: #475569;
+        --color-on-primary: #ffffff;
+        --color-secondary: #64748b;
+        --color-accent: #2563eb;
+        --color-background: #f8fafc;
+        --color-foreground: #1e293b;
+        --color-muted: #eaeff3;
+        --color-border: #e2e8f0;
+        --color-surface: #ffffff;
+        --color-code-bg: #0f172a;
+        --color-code-fg: #e2e8f0;
+        --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      @page {
+        size: A4;
+        margin: 18mm 16mm 20mm 16mm;
+        @bottom-center {
+          content: counter(page);
+          font-family: var(--font-sans);
+          font-size: 9pt;
+          color: var(--color-secondary);
+        }
+      }
+
+      @page :first {
+        margin: 0;
+        @bottom-center {
+          content: none;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--color-background);
+        color: var(--color-foreground);
+        font-family: var(--font-sans);
+        font-size: 10.5pt;
+        line-height: 1.55;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--color-foreground);
+        margin: 0 0 0.6em;
+      }
+
+      h1 {
+        font-size: 22pt;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 13pt;
+        padding-bottom: 0.35em;
+        border-bottom: 2px solid var(--color-accent);
+        margin-top: 0;
+        margin-bottom: 0.9em;
+      }
+      h3 {
+        font-size: 11pt;
+        color: var(--color-primary);
+        margin-top: 1.2em;
+      }
+
+      p {
+        margin: 0 0 0.75em;
+      }
+      ul,
+      ol {
+        margin: 0 0 0.9em;
+        padding-left: 1.25em;
+      }
+      li {
+        margin-bottom: 0.3em;
+      }
+      a {
+        color: var(--color-accent);
+        text-decoration: none;
+      }
+      strong {
+        font-weight: 600;
+      }
+      code,
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+      }
+      code {
+        background: var(--color-muted);
+        padding: 0.1em 0.35em;
+        border-radius: 3px;
+      }
+
+      pre {
+        background: var(--color-code-bg);
+        color: var(--color-code-fg);
+        font-family: var(--font-mono);
+        font-size: 8.5pt;
+        line-height: 1.45;
+        padding: 12px 14px;
+        border-radius: 6px;
+        overflow: hidden;
+        margin: 0 0 1em;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 1.1em;
+        font-size: 9.5pt;
+      }
+      th,
+      td {
+        border: 1px solid var(--color-border);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 8.5pt;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--color-primary);
+      }
+      tr:nth-child(even) td {
+        background: #fcfdfe;
+      }
+
+      .cover {
+        min-height: 297mm;
+        page-break-after: always;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 28mm 22mm;
+        background:
+          linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+        color: #f8fafc;
+        position: relative;
+        overflow: hidden;
+      }
+      .cover::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.35), transparent 40%),
+          radial-gradient(circle at 10% 80%, rgba(148, 163, 184, 0.12), transparent 35%);
+      }
+      .cover-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.08;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      .cover-inner {
+        position: relative;
+        z-index: 1;
+      }
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 9pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #93c5fd;
+        margin-bottom: 18px;
+      }
+      .cover h1 {
+        color: #ffffff;
+        font-size: 34pt;
+        margin-bottom: 12px;
+      }
+      .cover-lead {
+        font-size: 13pt;
+        font-weight: 300;
+        max-width: 420px;
+        color: #cbd5e1;
+        line-height: 1.5;
+      }
+      .cover-meta {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        border-top: 1px solid rgba(226, 232, 240, 0.2);
+        padding-top: 22px;
+        font-size: 9.5pt;
+      }
+      .cover-meta strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 8pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #93c5fd;
+        margin-bottom: 4px;
+      }
+      .cover-meta span {
+        color: #e2e8f0;
+      }
+
+      .page {
+        page-break-before: always;
+      }
+      .page:first-of-type {
+        page-break-before: auto;
+      }
+
+      .toc {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 18px 22px;
+        margin-bottom: 1.2em;
+      }
+      .toc ol {
+        margin: 0;
+        columns: 2;
+        column-gap: 28px;
+      }
+      .toc li {
+        break-inside: avoid;
+        margin-bottom: 0.45em;
+        font-family: var(--font-mono);
+        font-size: 9pt;
+      }
+
+      .card-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 1.1em;
+      }
+      .card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .card h3 {
+        margin-top: 0;
+        margin-bottom: 0.4em;
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .callout {
+        border-left: 3px solid var(--color-accent);
+        background: #eff6ff;
+        padding: 10px 14px;
+        margin: 0 0 1em;
+        border-radius: 0 6px 6px 0;
+      }
+      .callout.warn {
+        border-left-color: #d97706;
+        background: #fffbeb;
+      }
+
+      .kpi {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 1.1em;
+      }
+      .kpi div {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 12px;
+        text-align: center;
+      }
+      .kpi strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 14pt;
+        color: var(--color-accent);
+        margin-bottom: 2px;
+      }
+      .kpi span {
+        font-size: 8.5pt;
+        color: var(--color-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 8pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        margin-bottom: 6px;
+      }
+
+      .footer-note {
+        margin-top: 1.5em;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--color-border);
+        font-size: 8.5pt;
+        color: var(--color-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="cover">
+      <div class="cover-grid"></div>
+      <div class="cover-inner">
+        <div class="eyebrow">NestJS Monolith Template</div>
+        <h1>Template API<br />Usage Guide</h1>
+        <p class="cover-lead">
+          A practical handbook for bootstrapping, extending, and deploying the
+          NestJS API template — from local development to production Docker.
+        </p>
+      </div>
+      <div class="cover-meta">
+        <div>
+          <strong>Stack</strong>
+          <span>NestJS 11 · TypeORM · Postgres · Redis · BullMQ</span>
+        </div>
+        <div>
+          <strong>Runtime</strong>
+          <span>Node 24+ · PM2 (dev/staging) · Docker (prod)</span>
+        </div>
+        <div>
+          <strong>Audience</strong>
+          <span>Backend engineers &amp; platform maintainers</span>
+        </div>
+        <div>
+          <strong>Companion</strong>
+          <span>AGENTS.md · README.md · deploy/RUNBOOK.md</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">Contents</div>
+      <h2>Table of contents</h2>
+      <div class="toc">
+        <ol>
+          <li>Overview &amp; goals</li>
+          <li>Quick start</li>
+          <li>Architecture map</li>
+          <li>Environment model</li>
+          <li>Configuration &amp; env files</li>
+          <li>Modules &amp; conventions</li>
+          <li>Adding a feature</li>
+          <li>Data layer &amp; migrations</li>
+          <li>Queues (BullMQ)</li>
+          <li>Testing strategy</li>
+          <li>CI / CD &amp; deploy</li>
+          <li>Operations checklist</li>
+          <li>Scripts reference</li>
+        </ol>
+      </div>
+
+      <div class="kpi">
+        <div>
+          <strong>3</strong>
+          <span>Environments</span>
+        </div>
+        <div>
+          <strong>PM2 / Docker</strong>
+          <span>Runtime split</span>
+        </div>
+        <div>
+          <strong>CLI</strong>
+          <span>Module scaffold</span>
+        </div>
+      </div>
+
+      <div class="section-label">01</div>
+      <h2>Overview &amp; goals</h2>
+      <p>
+        <strong>Template API</strong> is a bare NestJS monolith starter: health
+        checks, sample CRUD (<code>Item</code>), Redis, BullMQ, validated env
+        config, Swagger, and a complete CI/CD path. Domain features (auth,
+        billing, etc.) are intentionally omitted so each project starts clean.
+      </p>
+      <div class="card-row">
+        <div class="card">
+          <h3>In scope</h3>
+          <p>
+            Infra modules, base CRUD primitives, soft-delete entities, deploy
+            workflows, scaffolding CLI, OpenAPI export.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Out of scope</h3>
+          <p>
+            Product auth, Stripe, notifications, APM. Add those as project-specific
+            modules when needed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">02</div>
+      <h2>Quick start</h2>
+      <ol>
+        <li>Copy env: <code>cp .env.example .env</code> (or edit the local <code>.env</code>)</li>
+        <li>Install: <code>npm ci</code></li>
+        <li>Infra: <code>npm run infra:up</code> → Postgres <code>:5433</code>, Redis <code>:6380</code></li>
+        <li>Point <code>DB_PORT</code> / <code>REDIS_PORT</code> at compose ports if needed</li>
+        <li>Migrate: <code>npm run migration:run</code></li>
+        <li>Run: <code>npm run start:dev</code> (or <code>npm run dev</code>)</li>
+      </ol>
+      <div class="callout">
+        Swagger (non-production by default):
+        <code>http://localhost:&lt;APP_PORT&gt;/api/docs</code>
+      </div>
+      <pre>npm ci
+npm run infra:up
+npm run migration:run
+npm run start:dev</pre>
+
+      <div class="section-label">03</div>
+      <h2>Architecture map</h2>
+      <pre>src/
+  modules/
+    health/     Terminus: Postgres + Redis
+    item/       Sample CRUD (pattern reference)
+    redis/      Global ioredis client
+    queue/      BullMQ default queue + processor
+  common/       Filters, middleware, swagger
+  core/base/    BaseEntity, BaseService, BaseCrudController
+  config/       app, database, redis, env.validation
+  database/     Nest TypeORM wrapper
+database/
+  entities/     Canonical entities + BaseEntity
+  migrations/   TypeORM migrations
+  seeds/        Empty registry (hook documented)
+cli/
+  environment/  Sync .env → .env.example
+  module/       Scaffold feature module + entity
+test/
+  utils/        Shared e2e helpers only
+deploy/         nginx example + RUNBOOK</pre>
+      <p>
+        Path aliases: <code>@app</code>, <code>@config</code>, <code>@common</code>,
+        <code>@core</code>, <code>@modules</code>, <code>@database</code>,
+        <code>@entities</code>.
+      </p>
+    </section>
+
+    <section class="page">
+      <div class="section-label">04</div>
+      <h2>Environment model</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>develop</th>
+            <th>staging</th>
+            <th>production</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Branch</td>
+            <td><code>develop</code></td>
+            <td><code>staging</code></td>
+            <td><code>main</code></td>
+          </tr>
+          <tr>
+            <td>App process</td>
+            <td>PM2 + <code>start:dev</code></td>
+            <td>PM2 + <code>start:dev</code></td>
+            <td>Docker Compose</td>
+          </tr>
+          <tr>
+            <td>Postgres / Redis</td>
+            <td>On server</td>
+            <td>On server</td>
+            <td><code>docker-compose.prod.yml</code></td>
+          </tr>
+          <tr>
+            <td>Local infra</td>
+            <td colspan="3"><code>docker-compose.yml</code> (Postgres + Redis only)</td>
+          </tr>
+          <tr>
+            <td>Workflow</td>
+            <td><code>deploy-develop.yml</code></td>
+            <td><code>deploy-staging.yml</code></td>
+            <td><code>deploy-production.yml</code></td>
+          </tr>
+          <tr>
+            <td><code>NODE_ENV</code></td>
+            <td><code>development</code></td>
+            <td><code>staging</code></td>
+            <td><code>production</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        GitHub Environments <code>develop</code>, <code>staging</code>,
+        <code>production</code> each need secrets:
+        <code>DEPLOY_HOST</code>, <code>DEPLOY_USER</code>,
+        <code>DEPLOY_SSH_KEY</code>, <code>DEPLOY_PATH</code>.
+      </div>
+
+      <div class="section-label">05</div>
+      <h2>Configuration &amp; env files</h2>
+      <ul>
+        <li>Validated in <code>src/config/env.validation.ts</code> (<code>development</code> | <code>staging</code> | <code>production</code> | <code>test</code>)</li>
+        <li><code>.env.example</code> has commented staging/production sections</li>
+        <li>Husky pre-commit runs <code>env:sync-example</code> (keys only, values cleared)</li>
+        <li>Useful knobs: <code>CORS_ORIGIN</code>, <code>THROTTLE_TTL</code>, <code>THROTTLE_LIMIT</code>, <code>SWAGGER_ENABLED</code></li>
+        <li>Swagger on by default except production (override with <code>SWAGGER_ENABLED</code>)</li>
+        <li>Helmet enabled for <code>production</code> and <code>staging</code></li>
+      </ul>
+    </section>
+
+    <section class="page">
+      <div class="section-label">06</div>
+      <h2>Modules &amp; conventions</h2>
+      <ul>
+        <li>Feature code lives under <code>src/modules/&lt;name&gt;/</code></li>
+        <li>Entities live under <code>database/entities/</code> and export from <code>index.ts</code></li>
+        <li><code>BaseEntity</code>: <code>id</code>, timestamps, <code>deletedAt</code>, <code>createdBy</code>, <code>updatedBy</code></li>
+        <li><code>BaseService.remove</code> soft-deletes; use <code>hardRemove</code> for permanent delete</li>
+        <li>Specs sit next to code: <code>*.spec.ts</code> (unit), <code>*.e2e-spec.ts</code> (e2e)</li>
+        <li>Shared e2e helpers only in <code>test/utils/</code></li>
+        <li>Commits: Conventional Commits (commitlint + husky)</li>
+      </ul>
+
+      <h3>Built-in modules</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Role</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>HealthModule</code></td>
+            <td><code>GET /api/health</code></td>
+            <td>Terminus Postgres + Redis</td>
+          </tr>
+          <tr>
+            <td><code>ItemModule</code></td>
+            <td><code>/api/items</code> CRUD</td>
+            <td>Sample pattern; soft-delete on DELETE</td>
+          </tr>
+          <tr>
+            <td><code>RedisModule</code></td>
+            <td>Global Redis</td>
+            <td><code>RedisService</code> / <code>REDIS_CLIENT</code></td>
+          </tr>
+          <tr>
+            <td><code>QueueModule</code></td>
+            <td>BullMQ</td>
+            <td><code>QueueService.enqueueDefault()</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">07</div>
+      <h2>Adding a feature</h2>
+      <ol>
+        <li><code>npm run cli:module -- order</code></li>
+        <li>Import <code>OrderModule</code> in <code>src/app.module.ts</code></li>
+        <li><code>npm run migration:generate -- database/migrations/CreateOrdersTable</code></li>
+        <li><code>npm run migration:run</code></li>
+        <li>Add DTOs under <code>src/modules/order/dto/</code></li>
+        <li>Add <code>*.spec.ts</code> beside the service/controller</li>
+      </ol>
+      <div class="callout">
+        The CLI creates entity + module/controller/service + empty
+        <code>dto/</code> folder and appends the entity export. It does
+        <strong>not</strong> auto-wire <code>AppModule</code>.
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">08</div>
+      <h2>Data layer &amp; migrations</h2>
+      <ul>
+        <li>TypeORM <code>synchronize: false</code> — always use migrations</li>
+        <li>Snake naming strategy; UUID PKs via <code>gen_random_uuid()</code></li>
+        <li>PM2 deploys run <code>migration:run</code> before reload</li>
+        <li>Docker entrypoint runs migrations when <code>RUN_MIGRATIONS=true</code></li>
+        <li>Seeds: register in <code>database/seeds/index.ts</code>; run with <code>npm run seed:run</code> or <code>RUN_SEEDS=true</code></li>
+      </ul>
+
+      <div class="section-label">09</div>
+      <h2>Queues (BullMQ)</h2>
+      <p>
+        Global <code>QueueModule</code> connects via Redis config. Default queue
+        name: <code>default</code>. Processor skipped when
+        <code>NODE_ENV=test</code>.
+      </p>
+      <pre>// enqueue
+await this.queueService.enqueueDefault({ message: 'hello' });
+
+// add more queues: BullModule.registerQueue({ name: 'emails' })
+// + WorkerHost processor under src/modules/queue/processors/</pre>
+
+      <div class="section-label">10</div>
+      <h2>Testing strategy</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>What runs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>npm test</code> / <code>test:cov</code></td>
+            <td>Unit <code>*.spec.ts</code> under <code>src/</code> (coverage gate)</td>
+          </tr>
+          <tr>
+            <td><code>npm run test:e2e</code></td>
+            <td>Module-local <code>*.e2e-spec.ts</code> via <code>test/jest-e2e.json</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        E2E boots <code>AppModule</code> with mocked Redis, DataSource, and
+        queue (<code>test/utils/create-test-app.ts</code>).
+      </p>
+    </section>
+
+    <section class="page">
+      <div class="section-label">11</div>
+      <h2>CI / CD &amp; deploy</h2>
+      <ul>
+        <li><code>ci.yml</code>: PR + reusable workflow — spell, lint, format, build, unit cov, e2e</li>
+        <li>Deploy workflows <strong>call CI first</strong>, then SSH deploy</li>
+        <li>Develop/staging: pull → <code>npm ci</code> → build → migrate → PM2 via <code>ecosystem.config.cjs</code></li>
+        <li>Production: <code>docker compose -f docker-compose.prod.yml --env-file .env up -d --build</code></li>
+      </ul>
+      <pre># PM2 (server)
+export PM2_APP_NAME="${REPO}_${BRANCH}"
+pm2 start ecosystem.config.cjs   # or reload --update-env
+
+# Production (server)
+docker compose -f docker-compose.prod.yml --env-file .env up -d --build</pre>
+
+      <div class="section-label">12</div>
+      <h2>Operations checklist</h2>
+      <ul>
+        <li>Health probe: <code>GET /api/health</code> (load balancer / nginx)</li>
+        <li>Nginx sample: <code>deploy/nginx/nginx.conf.example</code></li>
+        <li>Postgres backups: see <code>deploy/RUNBOOK.md</code> (<code>pg_dump -Fc</code>, retain off-box)</li>
+        <li>OpenAPI for clients: <code>npm run openapi:export</code> (needs DB/Redis up) → <code>openapi.json</code></li>
+        <li>Request IDs: <code>x-request-id</code> header echoed on responses</li>
+        <li>Global exception filter returns structured JSON with <code>requestId</code></li>
+      </ul>
+
+      <div class="section-label">13</div>
+      <h2>Scripts reference</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Script</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>infra:up</code> / <code>infra:down</code></td>
+            <td>Local Postgres + Redis</td>
+          </tr>
+          <tr>
+            <td><code>dev</code> / <code>start:dev</code></td>
+            <td>Watch mode</td>
+          </tr>
+          <tr>
+            <td><code>build</code> / <code>start:prod</code></td>
+            <td>Production build / run</td>
+          </tr>
+          <tr>
+            <td><code>migration:*</code> / <code>seed:run</code></td>
+            <td>TypeORM migrations &amp; seeds</td>
+          </tr>
+          <tr>
+            <td><code>cli:module -- &lt;name&gt;</code></td>
+            <td>Scaffold module + entity</td>
+          </tr>
+          <tr>
+            <td><code>openapi:export</code></td>
+            <td>Write <code>openapi.json</code></td>
+          </tr>
+          <tr>
+            <td><code>test</code> / <code>test:cov</code> / <code>test:e2e</code></td>
+            <td>Unit + e2e</td>
+          </tr>
+          <tr>
+            <td><code>lint</code> / <code>format</code> / <code>spell</code></td>
+            <td>Quality gates</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="footer-note">
+        Template API Usage Guide · Keep this document in sync when changing
+        deploy topology, scripts, or module conventions. For AI assistants,
+        prefer <code>AGENTS.md</code> as the first context file.
+      </p>
+    </section>
+  </body>
+</html>
