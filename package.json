@@ -76,7 +76,7 @@
     "@types/node": "^24.0.0",
     "@types/supertest": "^6.0.3",
     "cspell": "^8.19.4",
-    "eslint": "^9.39.1",
+    "eslint": "^10.8.0",
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-prettier": "^5.5.4",
     "globals": "^15.15.0",
